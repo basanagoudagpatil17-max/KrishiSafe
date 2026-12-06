@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration | KrishiSafe</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f8f0;
+            color: #24452d;
+        }
+
+        header {
+            background: #176b3a;
+            color: white;
+            padding: 20px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 480px;
+            background: white;
+            margin: 45px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #00000012;
+        }
+
+        h2 {
+            color: #176b3a;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #687b6b;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #cbdcc9;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #176b3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #10532d;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            color: #176b3a;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #176b3a;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🌱 KrishiSafe</header>
+
+<div class="container">
+
+    <h2>Farmer Registration</h2>
+
+    <p>Welcome! Register to access KrishiSafe services.</p>
+
+    <form id="registrationForm" action="/otp" method="POST">
+
+        <label>Farmer Name</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your full name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="phone" name="phone"
+               maxlength="10" required>
+
+        <label>Select Language</label>
+        <select id="language" name="language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        </select>
+
+        <button type="submit">
+            Continue to OTP Verification
+        </button>
+
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <div class="back">
+        <a href="/">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        document.getElementById("message").innerText =
+            "Please enter a valid 10-digit Indian mobile number.";
+        return;
+    }
+
+</script>
+
+</body>
+</html>

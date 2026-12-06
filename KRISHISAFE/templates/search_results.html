@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KrishiSafe - Search Results</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f8f0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #176b3a;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌱 KrishiSafe Search Results</h2>
+
+    <p><b>Search term:</b> {{ pesticide_name }}</p>
+
+    <p>{{ message }}</p>
+    {% if results %}
+    <h3>Matching Pesticides</h3>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Pesticide Name</th>
+            <th>Active Ingredient</th>
+            <th>Crop</th>
+            <th>Purpose</th>
+            <th>PHI Days</th>
+            <th>Approval Status</th>
+        </tr>
+
+        {% for pesticide in results %}
+        <tr>
+            <td>{{ pesticide['name'] }}</td>
+            <td>{{ pesticide['active_ingredient'] }}</td>
+            <td>{{ pesticide['crop'] }}</td>
+            <td>{{ pesticide['purpose'] }}</td>
+            <td>
+    {{ pesticide['phi_days'] }} days
+</td>
+
+<td>
+    {% if pesticide['approval_status'] == 'VERIFIED' %}
+        <span style="color: green; font-weight: bold;">
+            Verified
+        </span>
+    {% else %}
+        <span style="color: red; font-weight: bold;">
+            Not verified — check official label
+        </span>
+    {% endif %}
+</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% elif pesticide_name %}
+    <p>No matching pesticides found.</p>
+{% endif %}
+
+    <a href="{{ url_for('home') }}">
+        <button>Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

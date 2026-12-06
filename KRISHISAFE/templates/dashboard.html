@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiSafe Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f8ef;
+    color: #24452d;
+}
+
+header {
+    background: #145c32;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.welcome {
+    background: #dcefd7;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #145c32;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.tool {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.tool .icon {
+    font-size: 40px;
+}
+
+button {
+    background: #197642;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+footer {
+    background: #145c32;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .tools {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 KrishiSafe</h1>
+    <p>Smart Agriculture | Safer Harvests</p>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h2>Welcome to KrishiSafe! 👨‍🌾</h2>
+        <p>Your smart farming assistance dashboard.</p>
+    </section>
+
+    <div class="section">
+    <h2>🔍 Search Pesticide Manually</h2>
+
+<form action="{{ url_for('search_pesticide') }}" method="POST">
+
+    <input
+        type="text"
+        name="pesticide_name"
+        placeholder="Enter pesticide name"
+        required
+    >
+
+    <button type="submit">
+        Search Pesticide
+    </button>
+
+</form>
+    <h2>Our Smart Agriculture Tools</h2>
+
+    <div class="tools">
+
+        <div class="tool">
+            <div class="icon">🎤</div>
+            <h3>Voice Assistant</h3>
+            <p>Ask farming questions using your voice.</p>
+            <button onclick="alert('Voice Assistant coming soon!')">
+                Open
+            </button>
+        </div>
+
+        <div class="tool">
+            <div class="icon">📷</div>
+            <h3>Barcode Scanner</h3>
+            <p>Scan pesticide product barcodes.</p>
+            <button onclick="alert('Barcode Scanner coming soon!')">
+                Open
+            </button>
+        </div>
+
+        <div class="tool">
+            <div class="icon">📅</div>
+            <h3>PHI Calculator</h3>
+            <p>Calculate the expected harvest date.</p>
+            <button onclick="alert('PHI Calculator coming soon!')">
+                Open
+            </button>
+        </div>
+
+        <div class="tool">
+            <div class="icon">🛡️</div>
+            <h3>Pesticide Approval Checker</h3>
+            <p>Check pesticide registration information.</p>
+            <button onclick="alert('Approval Checker coming soon!')">
+                Open
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    KrishiSafe © 2026 | Supporting Indian Farmers 🌾
+</footer>
+
+</body>
+</html>

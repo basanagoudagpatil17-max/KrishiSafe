@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSafe - Approval Checker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f8f0;
+            padding: 30px;
+            color: #24452d;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #176b3a;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🛡️ Pesticide Approval Checker</h2>
+
+    <p>Enter a pesticide name to check its recorded approval status.</p>
+
+    <form action="/approval-checker" method="POST">
+
+        <input
+            type="text"
+            name="pesticide_name"
+            placeholder="Enter pesticide name"
+            required
+        >
+
+        <button type="submit">Check Approval</button>
+
+    </form>
+
+    <br>
+
+    {% if message %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+
+{% if results %}
+    <h3>Approval Check Results</h3>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; background:white;">
+            <thead>
+                <tr style="background:#176b3a; color:white;">
+                    <th>Product Name</th>
+                    <th>Active Ingredient</th>
+                    <th>Crop</th>
+                    <th>Recorded Status</th>
+                    <th>Interpretd Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pesticide in results %}
+                <tr>
+                    <td>{{ pesticide['name'] }}</td>
+                    <td>{{ pesticide['active_ingredient'] }}</td>
+                    <td>{{ pesticide['crop'] }}</td>
+                    <td>{{ pesticide['approval_status'] }}</td>
+                    <td>{{ pesticide['interpreted_status'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+{% if request.method == 'POST' and not results %}
+    <p>No matching pesticide records found.</p>
+{% endif %}
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

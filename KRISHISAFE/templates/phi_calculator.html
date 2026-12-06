@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSafe - PHI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7f2;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000015;
+        }
+
+        h1 {
+            color: #246b36;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        select, input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #246b36;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 20px;
+            color: #664d03;
+        }
+
+        .result {
+            background: #e7f4e8;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #246b36;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PHI Calculator</h1>
+
+        <p>
+            Select the pesticide and crop, then enter the
+            date of the last application.
+        </p>
+
+        <form method="POST">
+            <label for="product_id">Pesticide and crop</label>
+
+            <select name="product_id" id="product_id" required>
+                <option value="">Select a product</option>
+
+                {% for product in products %}
+                <option value="{{ product['id'] }}"
+                    {% if selected_id|string == product['id']|string %}
+                        selected
+                    {% endif %}>
+                    {{ product['name'] }} — {{ product['crop'] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="last_application_date">
+                Last application date
+            </label>
+
+            <input
+                type="date"
+                name="last_application_date"
+                id="last_application_date"
+                value="{{ last_application_date }}"
+                required
+            >
+
+            <button type="submit">Calculate PHI</button>
+        </form>
+
+        {% if message %}
+        <div class="warning">
+            <strong>Important:</strong>
+            {{ message }}
+        </div>
+        {% endif %}
+
+        {% if result %}
+        <div class="result">
+            <h3>Calculated reference date</h3>
+            <p><strong>Product:</strong> {{ result.name }}</p>
+            <p><strong>Crop:</strong> {{ result.crop }}</p>
+            <p><strong>Recorded PHI:</strong> {{ result.phi_days }} days</p>
+            <p><strong>Reference date:</strong> {{ result.date }}</p>
+            <p>
+                This is an estimated date based on the recorded label PHI.
+                Follow the current approved product label and local
+                agricultural guidance. It is not a guarantee that
+                the crop is safe to harvest.
+            </p>
+        </div>
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSafe - OTP Verification</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f8f0;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 430px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 15px #0001;
+        }
+
+        h2 {
+            color: #176b3a;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .details {
+            background: #eff7ed;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌱 KrishiSafe</h2>
+    <h3>OTP Verification</h3>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <div class="details">
+        <p><b>Farmer:</b> {{ name }}</p>
+        <p><b>Mobile:</b> {{ phone }}</p>
+        <p><b>Language:</b> {{ language }}</p>
+    </div>
+
+    <p>OTP verification will be connected next.</p>
+
+    <form id="otpForm">
+
+    <input
+        type="text"
+        id="otp"
+        placeholder="Enter 6-digit OTP"
+        maxlength="6"
+        inputmode="numeric"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Verify OTP
+    </button>
+
+    <p id="message"></p>
+
+</form>
+</div>
+
+<script>
+document.getElementById("otpForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let otp = document.getElementById("otp").value.trim();
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        document.getElementById("message").innerText =
+            "Please enter a valid 6-digit OTP.";
+        return;
+    }
+
+    window.location.href = "/dashboard";
+        "OTP entered successfully! Real verification will be connected next.";
+
+});
+</script>
+</body>
+</html>

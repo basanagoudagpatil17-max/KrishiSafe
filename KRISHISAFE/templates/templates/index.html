@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KrishiSafe | Smart Agriculture</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f8f1;
+    color: #24452d;
+}
+
+header {
+    background: #145c32;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a8e6a1;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(120deg, #dcefd7, #eff8e9);
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #145c32;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #145c32;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #cbdcc9;
+    border-radius: 8px;
+    width: 100%;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+button {
+    background: #197642;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #10532d;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.tool {
+    background: #f4faf1;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #dcebd9;
+}
+
+.tool .symbol {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.tool h3 {
+    margin-bottom: 9px;
+    color: #145c32;
+}
+
+.tool p {
+    margin-bottom: 15px;
+    color: #607363;
+}
+
+footer {
+    background: #145c32;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .tools {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    header nav {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 Krishi<span>Safe</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#register">Register</a>
+        <a href="#tools">Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>
+        Smart Agriculture. Safer Harvests.
+    </h1>
+
+    <p>
+        Technology for safer farming and informed decisions.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <section class="section" id="register">
+        <h2>👨‍🌾 Farmer Registration</h2>
+
+        <p>Enter your mobile number to get started.</p>
+
+        <input type="tel"
+        id="phone"
+        placeholder="Enter 10-digit mobile number"
+        maxlength="10">
+        <input type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6">
+
+<button onclick="verifyOTP()">
+    Verify OTP
+</button>
+
+        <button onclick="register()">
+            
+            Continue with OTP
+            
+        </button>
+    </section>
+
+    
+
+    <section class="section">
+    <h2>🔍 Search Farming Information</h2>
+
+    <form action="/search" method="POST">
+
+        <label for="crop">Select Your Crop</label>
+
+        <select
+            name="crop"
+            id="crop"
+            style="width:100%; padding:13px; margin:8px 0; border-radius:8px;"
+        >
+            <option value="" id="allCrops">All Crops</option>
+            <option value="Rice">Rice</option>
+            <option value="Paddy">Paddy</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Brinjal">Brinjal</option>
+            <option value="Chilli">Chilli</option>
+            <option value="Potato">Potato</option>
+            <option value="Soybean">Soybean</option>
+            <option value="Cucumber">Cucumber</option>
+            <option value="Cabbage">Cabbage</option>
+            <option value="Onion">Onion</option>
+        </select>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                name="pesticide_name"
+                placeholder="Enter pesticide name..."
+            >
+
+            <button type="submit" id="searchButton">Search</button>
+
+        </div>
+
+    </form>
+</section>
+    <section class="section" id="tools">
+        <h2>🌾 Your Smart Agriculture Tools</h2>
+
+        <div class="tools">
+
+            <div class="tool">
+                <div class="symbol">🎤</div>
+                <h3>Voice Assistant</h3>
+                <p>Ask farming questions by speaking.</p>
+                <button onclick="startVoice()">
+                    Speak Now
+                </button>
+                <p id="voiceMessage"></p>
+            </div>
+
+            <div class="tool">
+                <div class="symbol">📷</div>
+                <h3>Barcode Scanner</h3>
+                <p>Scan pesticide products.</p>
+                <button onclick="alert('Scanner will be added soon.')">
+                    Open Scanner
+                </button>
+            </div>
+
+            <div class="tool">
+    <div class="symbol">📅</div>
+    <h3>PHI Calculator</h3>
+    <p>Check pesticide harvest waiting periods.</p>
+
+    <a href="/phi-calculator">
+    <button type="button">Open Calculator</button>
+</a>
+</div>
+
+            <div class="tool">
+                <div class="symbol">🛡️</div>
+                <h3>Approval Checker</h3>
+                <p id="registerDescription">Verify pesticide registration details.</p>
+                <button onclick="window.location.href='/approval-checker'">
+                 Check Product
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    KrishiSafe © 2026 | Supporting Indian Farmers 🌱
+</footer>
+
+<script>
+
+function register() {
+    let phone = document.getElementById("phone").value.trim();
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    let otp = Math.floor(100000 + Math.random() * 900000);
+
+    sessionStorage.setItem("krishisafe_otp", otp);
+    sessionStorage.setItem("krishisafe_phone", phone);
+
+    alert("Your Demo OTP is: " + otp);
+}
+function verifyOTP() {
+    let enteredOTP = document.getElementById("otp").value;
+    let savedOTP = sessionStorage.getItem("krishisafe_otp");
+
+    if (!savedOTP) {
+        alert("Please generate an OTP first.");
+        return;
+    }
+
+    if (enteredOTP === savedOTP) {
+        alert("Demo OTP verified successfully!");
+        sessionStorage.removeItem("krishisafe_otp");
+    } else {
+        alert("Incorrect OTP. Please try again.");
+    }
+}
+function verifyOTP() {
+    let enteredOTP = document.getElementById("otp").value.trim();
+    let savedOTP = sessionStorage.getItem("krishisafe_otp");
+
+    if (!savedOTP) {
+        alert("Please generate OTP first.");
+        return;
+    }
+
+    if (enteredOTP === savedOTP) {
+        alert("Demo OTP verified successfully!");
+        sessionStorage.removeItem("krishisafe_otp");
+    } else {
+        alert("Incorrect OTP. Try again.");
+    }
+}
+function startVoice() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice recognition is not supported in this browser.");
+        return;
+    }
+
+    const searchBox = document.getElementById("searchInput");
+    const voiceMessage = document.getElementById("voiceMessage");
+
+    if (!searchBox) {
+        alert("Pesticide search box was not found.");
+        return;
+    }
+
+    let recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = function(event) {
+        const spokenText = event.results[0][0].transcript.trim();
+
+        searchBox.value = spokenText;
+        searchBox.dispatchEvent(new Event("input", { bubbles: true }));
+
+        if (voiceMessage) {
+            voiceMessage.innerText = "You said: " + spokenText;
+        }
+    };
+
+    recognition.onerror = function(event) {
+        if (voiceMessage) {
+            voiceMessage.innerText = "Voice error: " + event.error;
+        }
+    };
+
+    recognition.start();
+}
+
+</script>
+
+</body>
+</html>
